@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Thêm Nhà Cung Cấp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+<div class="container mt-5">
+    <h3>Thêm Nhà Cung Cấp</h3>
+    <form id="addSupplierForm">
+        <div class="mb-3">
+            <label>Đơn vị cung cấp</label>
+            <input type="text" name="donvi" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Địa chỉ</label>
+            <input type="text" name="address" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Số điện thoại</label>
+            <input type="text" name="sdt" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label>Điểm</label>
+            <input type="number" name="diem" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-success">Thêm mới</button>
+        <a href="/btaplon/public/index.php?page=suppliers" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>
+
+<script>
+document.getElementById('addSupplierForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+        donvi: form.donvi.value,
+        address: form.address.value,
+        sdt: form.sdt.value,
+        diem: Number(form.diem.value),
+    };
+
+    fetch('/btaplon/api/supplier/index.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data),
+    })
+    .then(res => res.json())
+    .then(resp => {
+        if (resp.success) {
+            alert('Thêm nhà cung cấp thành công');
+            window.location.href = '/btaplon/public/index.php?page=suppliers';
+        } else {
+            alert('Lỗi thêm nhà cung cấp: ' + (resp.error || 'Không rõ'));
+        }
+    })
+    .catch(() => alert('Lỗi thêm nhà cung cấp'));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chi tiết hóa đơn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container mt-5">
+    <h3>Chi Tiết Hóa Đơn</h3>
+    <div id="invoiceDetails">
+      <table class="table table-bordered">
+        <tr>
+          <th>Mã Hóa Đơn</th>
+          <td id="id_invoice"></td>
+        </tr>
+        <tr>
+          <th>Đơn vị cung cấp</th>
+          <td id="donvi"></td>
+        </tr>
+        <tr>
+          <th>Tổng tiền</th>
+          <td id="total"></td>
+        </tr>
+        <tr>
+          <th>Ngày tạo</th>
+          <td id="date"></td>
+        </tr>
+      </table>
+      <a href="/btaplon/public/index.php?page=invoice" class="btn btn-secondary">Quay lại</a>
+    </div>
+    <div id="error" class="alert alert-danger d-none"></div>
+  </div>
+
+  <script>
+    console.log('JS loaded');
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      console.log('ID lấy từ URL:', id);
+
+      if (!id) {
+        alert('Thiếu ID hóa đơn!');
+        return;
+      }
+
+      fetch(`/btaplon/api/bill/index.php?id=${encodeURIComponent(id)}`)
+        .then(res => res.json())
+        .then(data => {
+          console.log('Dữ liệu API trả về:', data);
+          if (!Array.isArray(data) || data.length === 0) {
+            alert('Không tìm thấy hóa đơn');
+            return;
+          }
+
+          const invoice = data[0];
+
+          document.getElementById('id_invoice').textContent = invoice.id_invoice;
+          document.getElementById('donvi').textContent = invoice.donvi;
+          document.getElementById('total').textContent = Number(invoice.total).toLocaleString('vi-VN') + ' VNĐ';
+          document.getElementById('date').textContent = invoice.date;
+        })
+        .catch(err => {
+          alert('Lỗi tải dữ liệu: ' + err.message);
+          console.error(err);
+        });
+    });
+  </script>
+</body>
+</html>

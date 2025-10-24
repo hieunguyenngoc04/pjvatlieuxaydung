@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Hóa Đơn Xuất</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h3>Tạo Hóa Đơn Xuất</h3>
+    <div id="message"></div>
+
+    <form id="invoiceForm">
+        <div class="form-group mb-2">
+            <label for="employee">Chọn nhân viên</label>
+            <select id="employee" class="form-control" required></select>
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="product">Chọn sản phẩm</label>
+            <select id="product" class="form-control" required></select>
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="price">Giá sản phẩm</label>
+            <input type="number" id="price" class="form-control" readonly>
+        </div>
+        <div class="form-group mb-2">
+            <label for="client">Chọn Khách hàng</label>
+            <select id="client" class="form-control" required></select>
+        </div>
+        
+        <div class="form-group mb-2">
+            <label for="quantity">Số lượng</label>
+            <input type="number" id="quantity" class="form-control" required>
+        </div>
+
+        <div class="form-group mb-2">
+            <label for="total">Tổng tiền</label>
+            <input type="number" id="total" class="form-control" readonly>
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="date">Ngày tạo</label>
+            <input type="date" id="date" class="form-control" required>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Tạo hóa đơn</button>
+        <a href="/btaplon/public/index.php?page=invoiceOutput" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>
+
+<script src="/btaplon/public/js/add/add_invoiceOutput.js"></script>
+</body>
+</html>

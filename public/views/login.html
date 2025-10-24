@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý vật liệu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      /* === SỬA TẠI ĐÂY === */
+  background-image: url('/btaplon/public/image/ql.png');
+  background-size: cover;       /* Phủ kín trang */
+  background-position: center;  /* Căn giữa ảnh */
+  background-repeat: no-repeat; /* Không lặp lại */
+  /* === KẾT THÚC SỬA === */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-container {
+      background-color: #fdf4ff;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+    }
+    .error-message {
+      color: red;
+      text-align: center;
+    }
+    
+    /* === BẠN ĐÃ THÊM ĐOẠN NÀY === */
+    .login-container img {
+        display: block; /* Để căn giữa */
+        width: 80px;    /* Kích thước logo */
+        height: 80px;
+        margin: 0 auto 15px auto; /* Căn giữa và tạo khoảng cách */
+        border-radius: 50%; /* Bo tròn (nếu muốn) */
+    }
+    /* === KẾT THÚC PHẦN THÊM === */
+    
+  </style>
+</head>
+<body>
+<div class="login-container">
+
+  <img src="/btaplon/public/image/hehhh.jpg" alt="Logo">
+
+  <h2 class="text-center">Login</h2>
+  <div id="error" class="error-message mb-2"></div>
+  <form id="loginForm">
+    <input type="text" class="form-control mb-2"  id="user" placeholder="Enter your Email" required>
+    <input type="password" class="form-control mb-2"  id="password" placeholder="Enter your Password" required>
+    <button type="submit" class="btn btn-secondary w-100">Login</button>
+  </form>
+</div>
+
+<script src="/btaplon/public/js/login.js"></script>
+</body>
+</html>
